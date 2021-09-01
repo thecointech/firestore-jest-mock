@@ -19,7 +19,8 @@ module.exports = function buildDocFromHash(hash = {}, id = 'abc123') {
       }
       delete copy._collections;
       delete copy._ref;
-      return copy;
+      const converter = hash._ref.converter || hash._ref.parent.converter;
+      return converter ? converter(copy) : copy;
     },
     get(fieldPath) {
       // The field path can be compound: from the firestore docs
