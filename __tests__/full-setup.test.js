@@ -412,8 +412,8 @@ describe.each`
 
     describe('withConverter', () => {
       const converter = {
-        fromFirestore: () => {},
-        toFirestore: () => {},
+        fromFirestore: val => val,
+        toFirestore: val => val,
       };
 
       test('single document', async () => {
