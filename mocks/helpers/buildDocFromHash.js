@@ -34,7 +34,8 @@ module.exports = function buildDocFromHash(hash = {}, id = 'abc123', selectField
           .reduce((res, key) => ((res[key] = copy[key]), res), {});
       }
 
-      return copy;
+      const converter = hash._ref.converter || hash._ref.parent.converter;
+      return converter ? converter.fromFirestore({ data: () => copy }) : copy;
     },
     get(fieldPath) {
       // The field path can be compound: from the firestore docs

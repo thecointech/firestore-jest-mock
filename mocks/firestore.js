@@ -242,6 +242,7 @@ FakeFirestore.DocumentReference = class {
     this.id = id;
     this.parent = parent;
     this.firestore = parent.firestore;
+    this.converter = null;
     this.path = parent.path
       .split('/')
       .concat(id)
@@ -421,8 +422,9 @@ FakeFirestore.DocumentReference = class {
     }
   }
 
-  withConverter() {
+  withConverter(converter) {
     query.mocks.mockWithConverter(...arguments);
+    this.converter = converter;
     return this;
   }
 };

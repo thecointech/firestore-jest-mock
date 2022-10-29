@@ -123,7 +123,8 @@ class Query {
     return mockStartAt(...arguments) || this;
   }
 
-  withConverter() {
+  withConverter(converter) {
+    this.converter = converter;
     return mockWithConverter(...arguments) || this;
   }
 
